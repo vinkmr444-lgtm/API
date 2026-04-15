@@ -1,0 +1,17 @@
+[Unit]
+Description=Webhook Flat-File Sink (Java)
+After=network.target
+
+[Service]
+Type=simple
+User=webhook
+Group=webhook
+WorkingDirectory=/opt/webhook-file-sink
+Environment=PORT=8000
+Environment=WEBHOOK_FILE_PATH=/var/log/webhook-events.ndjson
+ExecStart=/usr/bin/java -cp /opt/webhook-file-sink/out in.virbm.webhook.WebhookServer
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
